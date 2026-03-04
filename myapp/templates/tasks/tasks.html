@@ -1,0 +1,47 @@
+{% extends 'layouts/base.html'%}
+{% block content %}
+
+<div class="header-action">
+    <h1>Tasks</h1>
+    <a href="{% url 'create_task' %}" class="btn btn-primary">+ New Task</a>
+</div>
+
+<div class="grid">
+    {% for task in tasks %}
+    <article class="card">
+        <h2 class="card-title">
+            <a href="{% url 'task_detail' task.id %}">{{task.title}}</a>
+        </h2>
+        <div class="card-body">
+            <p>{{task.description|truncatewords:20}}</p>
+            <p class="mt-3"><small>Project: <strong>{{task.project.name}}</strong></small></p>
+        </div>
+        <div class="card-footer">
+            {% if task.done %}
+            <span class="badge badge-success">Done ✅</span>
+            {% else %}
+            <span class="badge badge-warning">Pending ⏱</span>
+            {% endif %}
+
+            <div class="actions">
+                <form action="{% url 'toggle_task' task.id %}" method="POST" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit"
+                        class="btn btn-sm {% if task.done %}btn-secondary{% else %}btn-success{% endif %}"
+                        style="{% if not task.done %}background:#3fb950;color:white;{% endif %}">
+                        {% if task.done %}Undo{% else %}Done{% endif %}
+                    </button>
+                </form>
+                <a href="{% url 'task_detail' task.id %}" class="btn btn-sm btn-secondary">View</a>
+            </div>
+        </div>
+    </article>
+    {% empty %}
+    <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+        <p>No tasks found.</p>
+        <a href="{% url 'create_task' %}" class="btn btn-primary mt-3">Create your first Task</a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'layouts/base.html'%}
+{% block content %}
+
+<div class="form-container">
+    <h1 class="mb-4">{{ title }}</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for field in form %}
+        <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}
+            <small style="color: var(--text-secondary); display: block; margin-top: 0.25rem;">{{ field.help_text
+                }}</small>
+            {% endif %}
+            {% if field.errors %}
+            <div style="color: var(--danger-color); font-size: 0.85rem; margin-top: 0.25rem;">
+                {{ field.errors }}
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <div class="actions mt-3">
+            <button type="submit" class="btn btn-primary">
+                {% if is_update %}Save Changes{% else %}Create Task{% endif %}
+            </button>
+            <a href="{% url 'tasks' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

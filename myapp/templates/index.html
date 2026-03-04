@@ -1,0 +1,13 @@
+{% extends 'layouts/base.html'%}
+{%load static%}
+{% block content %}
+<div class="hero">
+    <h1>{{title}}</h1>
+    <p>Welcome to our modern Django application using a premium dark UI, interactive components and glassmorphism
+        styling.</p>
+    <div class="actions" style="justify-content: center; margin-top: 2rem;">
+        <a href="{% url 'projects' %}" class="btn btn-accent" style="padding: 0.75rem 2rem;">View Projects</a>
+        <a href="{% url 'tasks' %}" class="btn btn-secondary" style="padding: 0.75rem 2rem;">View Tasks</a>
+    </div>
+</div>
+{% endblock %}
